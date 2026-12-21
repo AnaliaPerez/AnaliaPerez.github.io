@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-mac-platinum: #cccccc;
+  --color-mac-platinum-hover: #bababa;
+  --color-mac-surface: #f4f4f4;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #000000;
+    background-color: #ffffff;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Classic 1-bit Macintosh desktop dither dot pattern */
+.mac-dither-bg {
+  background-color: #f6f6f6;
+  background-image:
+    radial-gradient(#000000 0.75px, transparent 0.75px),
+    radial-gradient(#000000 0.75px, #f6f6f6 0.75px);
+  background-size: 6px 6px;
+  background-position: 0 0, 3px 3px;
+}
+
+/* Authentic System 7 horizontal pinstripe window bar */
+.mac-titlebar-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #000000 0px,
+    #000000 1.5px,
+    transparent 1.5px,
+    transparent 4.5px
+  );
+}
+
+/* Hard-edged retro offset shadow */
+.mac-shadow {
+  box-shadow: 5px 5px 0px #000000;
+}
+
+.mac-shadow-sm {
+  box-shadow: 3px 3px 0px #000000;
+}
+
+/* Offset scroll targets below sticky top bar */
+section[id] {
+  scroll-margin-top: 76px;
+}
